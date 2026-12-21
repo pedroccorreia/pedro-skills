@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{DECK_TITLE_META}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---- Palette: the only block to change per customer ---- */
+:root {
+  --brand-dark: {{BRAND_DARK}};       /* dark slide background */
+  --brand-primary: {{BRAND_PRIMARY}}; /* headings & accents on light slides */
+  --brand-accent: {{BRAND_ACCENT}};   /* accents on dark slides */
+  --bg: #FFFFFF;
+  --surface: color-mix(in srgb, var(--brand-accent) 8%, #FFFFFF);
+  --accent-soft: color-mix(in srgb, var(--brand-accent) 20%, #FFFFFF);
+  --border: color-mix(in srgb, var(--brand-primary) 16%, #FFFFFF);
+  --ink: var(--brand-dark);
+  --muted: color-mix(in srgb, var(--brand-dark) 68%, #FFFFFF);
+  --on-dark: #FFFFFF;
+  --ok: #137333; --ok-bg: #E6F4EA;
+  --warn: #A35700; --warn-bg: #FEF3E2;
+  --err: #C5221F; --err-bg: #FCE8E6;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  /* Logos: filled in by scripts/new_deck.py */
+  --logo-customer: url("{{CUSTOMER_LOGO_URI}}");
+  --logo-customer-on-dark: url("{{CUSTOMER_LOGO_ON_DARK_URI}}");
+  --logo-customer-ratio: {{CUSTOMER_LOGO_RATIO}};
+  --logo-host: url("{{HOST_LOGO_URI}}");
+  --logo-host-on-dark: url("{{HOST_LOGO_ON_DARK_URI}}");
+  --logo-host-ratio: {{HOST_LOGO_RATIO}};
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%; overflow: hidden;
+  background: color-mix(in srgb, var(--brand-dark) 60%, #000000);
+  font-family: var(--font-sans); color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.stage { position: fixed; inset: 0; overflow: hidden; }
+.canvas {
+  position: absolute; left: 50%; top: calc(50% - 24px);
+  width: 1920px; height: 1080px;
+  transform-origin: center center;
+  transform: translate(-50%, -50%) scale(0.5);
+  background: var(--bg);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+.slide {
+  position: absolute; inset: 0; display: none;
+  padding: 84px 116px 96px;
+  background: var(--bg); color: var(--ink);
+}
+.slide.active { display: flex; flex-direction: column; }
+.slide.dark { background: var(--brand-dark); color: var(--on-dark); }
+.slide-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 36px; min-height: 36px; }
+.slide-body { flex: 1; display: flex; flex-direction: column; }
+.slide-body.centred { justify-content: center; max-width: 1520px; padding-bottom: 40px; }
+.slide-footer {
+  margin-top: auto; padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 20px; color: var(--muted);
+}
+.slide.dark .slide-footer { border-top-color: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.55); }
+
+/* ---- Co-brand lockup: customer logo | host logo ---- */
+.lockup { display: flex; align-items: center; gap: 22px; --logo-h: 34px; }
+.lockup.lg { gap: 32px; --logo-h: 56px; }
+.logo { display: inline-block; background: center / contain no-repeat; }
+.logo-customer { height: var(--logo-h); aspect-ratio: var(--logo-customer-ratio); background-image: var(--logo-customer); }
+.logo-host { height: calc(var(--logo-h) * 0.72); aspect-ratio: var(--logo-host-ratio); background-image: var(--logo-host); }
+.slide.dark .logo-customer { background-image: var(--logo-customer-on-dark); }
+.slide.dark .logo-host { background-image: var(--logo-host-on-dark); }
+.lockup-divider { width: 1px; height: var(--logo-h); background: var(--border); }
+.slide.dark .lockup-divider { background: rgba(255, 255, 255, 0.25); }
+/* Logo modes, set on <body>: logos-colour (default) | logos-gray | logos-mono */
+body.logos-gray .logo { filter: grayscale(1); }
+body.logos-mono .logo { filter: brightness(0); opacity: 0.82; }
+body.logos-mono .slide.dark .logo { filter: brightness(0) invert(1); opacity: 0.92; }
+
+/* ---- Type ---- */
+h1 { font-size: 96px; font-weight: 800; line-height: 1.06; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+h2 { font-size: 62px; font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 24px; text-wrap: balance; }
+h3 { font-size: 30px; font-weight: 700; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
+.kicker { font-size: 20px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-primary); }
+.slide.dark .kicker { color: var(--brand-accent); }
+.lead { font-size: 28px; line-height: 1.42; color: var(--muted); margin: 0 0 36px; max-width: 1420px; text-wrap: pretty; }
+.slide.dark .lead { color: rgba(255, 255, 255, 0.78); }
+.mono { font-family: var(--font-mono); }
+
+/* ---- Components ---- */
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 999px; font-size: 20px; font-weight: 700;
+  background: var(--accent-soft); color: var(--brand-primary);
+}
+.slide.dark .pill { background: color-mix(in srgb, var(--brand-accent) 18%, transparent); color: var(--brand-accent); }
+.pill.ok { background: var(--ok-bg); color: var(--ok); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.err { background: var(--err-bg); color: var(--err); }
+button.pill { border: 0; font-family: inherit; cursor: pointer; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px 36px; }
+.card p { font-size: 24px; line-height: 1.45; margin: 0; color: var(--muted); }
+.card.accent { background: #FFFFFF; border: 2px solid var(--brand-primary); }
+.card.focus { background: #FFFFFF; border: 2px solid var(--brand-primary); position: relative; }
+.card.focus::before {
+  content: "★ Today's Focus"; position: absolute; top: -18px; left: 28px;
+  padding: 4px 14px; border-radius: 999px; font-size: 18px; font-weight: 700;
+  background: var(--brand-primary); color: #FFFFFF;
+}
+.kpi-num { font-size: 76px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--brand-primary); font-variant-numeric: tabular-nums; }
+.kpi-label { font-size: 22px; font-weight: 600; color: var(--muted); margin-top: 10px; }
+table.data-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 23px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+table.data-table th { text-align: left; padding: 20px 22px; background: var(--brand-dark); color: var(--on-dark); font-weight: 700; font-size: 20px; }
+table.data-table td { padding: 20px 22px; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+table.data-table tr.row-highlight td { background: var(--accent-soft); font-weight: 700; }
+.num { text-align: right; font-family: var(--font-mono); }
+.code-box {
+  font-family: var(--font-mono); font-size: 21px; line-height: 1.5; white-space: pre-wrap;
+  background: var(--brand-dark); color: #F5F5F5; padding: 28px 32px; border-radius: 14px;
+}
+ul.clean-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; font-size: 25px; line-height: 1.4; }
+ul.clean-list li { padding-left: 26px; position: relative; }
+ul.clean-list li::before { content: ""; position: absolute; left: 0; top: 13px; width: 10px; height: 10px; border-radius: 2px; background: var(--brand-accent); }
+
+/* ---- Intro slide ---- */
+.intro-grid { flex: 1; display: grid; grid-template-columns: 650px 1fr; gap: 76px; align-items: center; }
+.intro-photo { display: flex; align-items: center; justify-content: center; height: 100%; }
+.intro-photo img { height: 760px; max-width: 100%; width: auto; object-fit: contain; display: block; }
+.intro-monogram {
+  width: 320px; height: 320px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--brand-primary); color: var(--on-dark);
+  font-size: 112px; font-weight: 800; letter-spacing: -0.03em;
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--brand-primary) 28%, transparent);
+}
+.intro-text { display: flex; flex-direction: column; gap: 18px; padding-bottom: 40px; }
+.intro-name { font-size: 86px; line-height: 1.05; margin: 0; }
+.intro-role { font-size: 40px; font-weight: 700; color: var(--brand-primary); }
+.intro-rule { width: 96px; height: 4px; border-radius: 2px; background: var(--brand-accent); margin: 12px 0; }
+.intro-org { font-size: 26px; font-weight: 600; color: var(--muted); }
+.intro-pills { display: flex; flex-wrap: wrap; gap: 14px; }
+.intro-pills .pill { font-size: 21px; padding: 10px 22px; }
+
+/* ---- Deck chrome (outside the slide canvas) ---- */
+.chrome { position: fixed; z-index: 20; display: flex; gap: 10px; align-items: center; color: white; font-size: 14px; }
+.chrome.bottom {
+  bottom: 18px; left: 50%; transform: translateX(-50%);
+  background: rgba(20, 20, 24, 0.88); border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 14px; border-radius: 999px; backdrop-filter: blur(8px);
+}
+.chrome button {
+  background: rgba(255, 255, 255, 0.08); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 8px 16px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer;
+}
+.chrome button:hover, .chrome button.active-btn { background: rgba(255, 255, 255, 0.28); }
+.counter { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 13px; padding: 0 4px; }
+.counter input {
+  width: 42px; background: rgba(255, 255, 255, 0.12); color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 6px;
+  padding: 4px 6px; text-align: center; font: inherit; font-weight: 700;
+}
+.counter input:focus { outline: 2px solid var(--brand-accent); border-color: transparent; }
+.counter input::-webkit-outer-spin-button, .counter input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.jump-toast {
+  position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 30;
+  background: rgba(20, 20, 24, 0.94); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px; padding: 8px 18px; font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+  display: none; pointer-events: none;
+}
+.jump-toast.open { display: block; }
+.overview-modal {
+  position: fixed; inset: 0; z-index: 40; display: none; flex-direction: column;
+  background: rgba(12, 14, 18, 0.94); backdrop-filter: blur(10px); color: #FFFFFF; padding: 28px 36px;
+}
+.overview-modal.open { display: flex; }
+.overview-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.overview-head h3 { margin: 0; font-size: 20px; font-weight: 700; }
+.overview-grid {
+  flex: 1; overflow-y: auto; display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; align-content: start;
+}
+.ov-card {
+  text-align: left; background: rgba(255, 255, 255, 0.06); color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 14px 16px;
+  cursor: pointer; font-family: inherit; display: flex; flex-direction: column; gap: 6px;
+}
+.ov-card:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.35); }
+.ov-card.current { border: 2px solid var(--brand-accent); background: rgba(135, 181, 243, 0.16); }
+.ov-card.dark-slide { background: rgba(26, 115, 232, 0.18); }
+.ov-num { font-family: var(--font-mono); font-size: 12px; color: var(--brand-accent); font-weight: 700; }
+.ov-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.ov-label { font-size: 12px; color: rgba(255, 255, 255, 0.62); }
+.notes-drawer {
+  position: fixed; right: 20px; bottom: 76px; width: 460px; max-height: 360px; overflow-y: auto; z-index: 25;
+  background: rgba(20, 20, 24, 0.96); color: #F5F5F5; border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 14px; padding: 20px 24px; display: none; font-size: 15px; line-height: 1.55;
+}
+.notes-drawer.open { display: block; }
+.notes-drawer h4 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* ---- Click-to-reveal ---- */
+.reveal-step { opacity: 0; transform: translateY(16px); transition: opacity 0.35s ease, transform 0.35s ease; pointer-events: none; }
+.reveal-step.revealed { opacity: 1; transform: none; pointer-events: auto; }
+
+/* ---- Print / PDF: one 16:9 page per slide. Keep every reset below. ---- */
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html, body { background: white !important; overflow: visible !important; width: 1920px !important; height: auto !important; }
+  .stage { position: static !important; inset: auto !important; display: block !important; width: 1920px !important; height: auto !important; overflow: visible !important; }
+  .canvas { position: static !important; left: auto !important; top: auto !important; transform: none !important; width: 1920px !important; height: auto !important; box-shadow: none !important; overflow: visible !important; }
+  .slide { position: relative !important; inset: auto !important; width: 1920px !important; height: 1080px !important; display: flex !important; flex-direction: column !important; break-after: page; overflow: hidden !important; }
+  .slide:last-child { break-after: auto; }
+  .chrome, .notes-drawer, .overview-modal, .jump-toast { display: none !important; }
+  .reveal-step { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body class="logos-{{LOGO_MODE}}">
+<div class="stage">
+<div class="canvas" id="canvas">
+
+<!-- 01 Title: lockup, kicker, headline. Nothing else. -->
+<section class="slide dark active" data-screen-label="01 Title">
+  <div class="slide-top">
+    <div class="lockup lg">
+      <span class="logo logo-customer" role="img" aria-label="{{CUSTOMER}} logo"></span>
+      <span class="lockup-divider"></span>
+      <span class="logo logo-host" role="img" aria-label="{{HOST_ORG}} logo"></span>
+    </div>
+  </div>
+  <div class="slide-body centred">
+    <div class="kicker" style="margin-bottom:28px; font-size:22px;">{{KICKER}}</div>
+    <h1>{{TITLE_HTML}}</h1>
+  </div>
+  <div class="slide-footer">
+    <span>{{DECK_FOOTER_BRAND}}</span>
+    <span>Press <span class="mono">→</span> to advance · <span class="mono">N</span> for presenter notes</span>
+  </div>
+</section>
+
+<!-- 02 Presenter intro: edit the pills only when the sources differ. -->
+<section class="slide" data-screen-label="02 Intro">
+  <div class="slide-top">
+    <span class="kicker">Introduction</span>
+    <div class="lockup">
+      <span class="logo logo-customer" role="img" aria-label="{{CUSTOMER}} logo"></span>
+      <span class="lockup-divider"></span>
+      <span class="logo logo-host" role="img" aria-label="{{HOST_ORG}} logo"></span>
+    </div>
+  </div>
+  <div class="intro-grid">
+    <div class="intro-photo">{{PRESENTER_MEDIA_HTML}}</div>
+    <div class="intro-text">
+      <h2 class="intro-name">{{PRESENTER_NAME}}</h2>
+      <div class="intro-role">{{PRESENTER_ROLE}}</div>
+      <div class="intro-rule"></div>
+      {{PRESENTER_ORG_HTML}}
+      <div class="kicker" style="font-size:15px; margin-top:26px; color:var(--muted);">Built From</div>
+      <div class="intro-pills">
+        <span class="pill">Thoughts &amp; experiments</span>
+        <span class="pill">Official documentation</span>
+        <span class="pill ok">AI-assisted</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>{{DECK_FOOTER_BRAND}}</span><span class="slide-num"></span></div>
+</section>
+
+<!-- 03 Section break: part label, question, one framing sentence. No results. -->
+<section class="slide dark" data-screen-label="03 Part 1">
+  <div class="slide-top">
+    <div class="lockup">
+      <span class="logo logo-customer" role="img" aria-label="{{CUSTOMER}} logo"></span>
+      <span class="lockup-divider"></span>
+      <span class="logo logo-host" role="img" aria-label="{{HOST_ORG}} logo"></span>
+    </div>
+    <span class="pill">Part 1</span>
+  </div>
+  <div class="slide-body centred">
+    <div class="kicker" style="margin-bottom:24px; font-size:22px;">Section kicker</div>
+    <h1>The question this part answers</h1>
+    <p class="lead" style="margin-top:34px; font-size:30px;">One sentence that frames the goal without giving away the result.</p>
+  </div>
+  <div class="slide-footer"><span>Part 1</span><span class="slide-num"></span></div>
+</section>
+
+<!-- 04 Content: one concept. Elements sharing a data-step appear on the same click. -->
+<section class="slide" data-screen-label="04 Concept">
+  <div class="slide-top">
+    <span class="kicker">Part 1 · Concept</span>
+    <div class="lockup">
+      <span class="logo logo-customer" role="img" aria-label="{{CUSTOMER}} logo"></span>
+      <span class="lockup-divider"></span>
+      <span class="logo logo-host" role="img" aria-label="{{HOST_ORG}} logo"></span>
+    </div>
+  </div>
+  <h2>One concept per slide</h2>
+  <p class="lead">Lead sentence that states the point of this slide.</p>
+  <div class="grid-3" style="margin-top:12px;">
+    <div class="card"><h3>First</h3><p>Visible from the start.</p></div>
+    <div class="card reveal-step" data-step="1"><h3>Second</h3><p>Appears on click 1.</p></div>
+    <div class="card focus reveal-step" data-step="2"><h3>Third</h3><p>Appears on click 2, badged as the session focus.</p></div>
+  </div>
+  <div class="reveal-step" data-step="2" style="margin-top:36px;">
+    <button class="pill" data-jump-label="06 Appendix Detail">See the detail in the Appendix →</button>
+  </div>
+  <div class="slide-footer"><span>Part 1</span><span class="slide-num"></span></div>
+</section>
+
+<!-- 05 Close: reusable approaches, then one customer-centred next step. -->
+<section class="slide" data-screen-label="05 Recap">
+  <div class="slide-top">
+    <span class="kicker">Recap &amp; next step</span>
+    <div class="lockup">
+      <span class="logo logo-customer" role="img" aria-label="{{CUSTOMER}} logo"></span>
+      <span class="lockup-divider"></span>
+      <span class="logo logo-host" role="img" aria-label="{{HOST_ORG}} logo"></span>
+    </div>
+  </div>
+  <h2>What you can reuse</h2>
+  <div class="grid-2">
+    <div class="card"><h3>Approach A</h3><p>What it is and when to use it.</p></div>
+    <div class="card"><h3>Approach B</h3><p>What it is and when to use it.</p></div>
+  </div>
+  <div class="card" style="margin-top:36px; background:#FFFFFF;"><h3>Next step</h3><p>One concrete action for {{AUDIENCE_LABEL}}.</p></div>
+  <div class="slide-footer"><span>{{DECK_FOOTER_BRAND}}</span><span class="slide-num"></span></div>
+</section>
+
+<!-- 06 Appendix: optional deep-dive, reached by a jump pill, with a way back. -->
+<section class="slide" data-screen-label="06 Appendix Detail">
+  <div class="slide-top">
+    <span class="kicker">Appendix</span>
+    <button class="pill" data-jump-label="04 Concept">← Back to the concept</button>
+  </div>
+  <h2>Appendix detail</h2>
+  <div class="code-box"># code or raw data the main story does not need</div>
+  <div class="slide-footer"><span>Appendix</span><span class="slide-num"></span></div>
+</section>
+
+</div>
+</div>
+<aside class="notes-drawer" id="notes-drawer" aria-label="Presenter notes">
+  <h4>Presenter notes · Slide <span id="notes-slide-num">1</span></h4>
+  <div id="notes-body"></div>
+</aside>
+<div class="jump-toast" id="jump-toast" aria-live="polite"></div>
+<div class="overview-modal" id="overview-modal" role="dialog" aria-label="Slide overview">
+  <div class="overview-head">
+    <h3>Slide Overview <span style="opacity:0.6; font-weight:500; font-size:14px;">(click any slide or press Esc)</span></h3>
+    <button id="close-overview" style="background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.2); padding:8px 16px; border-radius:999px; font:inherit; font-weight:600; cursor:pointer;">Close (Esc)</button>
+  </div>
+  <div class="overview-grid" id="overview-grid"></div>
+</div>
+<nav class="chrome bottom" aria-label="Slide controls">
+  <button id="first" title="First slide (Home)">⏮</button>
+  <button id="prev" title="Previous (←)">← Prev</button>
+  <span class="counter"><input id="slide-input" type="number" min="1" aria-label="Jump to slide number" title="Type slide number + Enter" /> / <span id="slide-total"></span></span>
+  <button id="next" title="Next (→)">Next →</button>
+  <button id="last" title="Last slide (End)">⏭</button>
+  <button id="toggle-grid" title="Slide overview grid (G)">Grid (G)</button>
+  <button id="toggle-notes" title="Toggle presenter notes (N)">Notes (N)</button>
+</nav>
+
+<!-- One note per slide, in slide order. Internal detail goes last in a note, after its marker (see note 4). -->
+<script type="application/json" id="speaker-notes">[
+  "Welcome and framing.",
+  "Quick intro: {{PRESENTER_NAME_JSON}}, {{PRESENTER_ROLE_JSON}}{{PRESENTER_ORG_AT_JSON}}.",
+  "Set up the question for Part 1.",
+  "Talk track for the concept. [Demo Ref: put project IDs, console links and resource IDs here. sanitise_external.py removes everything from this marker to the end of the note.]",
+  "Recap the approaches, then the next step.",
+  "Appendix talk track."
+]</script>
+<script>
+(() => {
+  const canvas = document.getElementById('canvas');
+  const slides = [...document.querySelectorAll('.slide')];
+  const slideInput = document.getElementById('slide-input');
+  const slideTotal = document.getElementById('slide-total');
+  const toggleNotes = document.getElementById('toggle-notes');
+  const toggleGrid = document.getElementById('toggle-grid');
+  const overviewModal = document.getElementById('overview-modal');
+  const overviewGrid = document.getElementById('overview-grid');
+  const closeOverview = document.getElementById('close-overview');
+  const jumpToast = document.getElementById('jump-toast');
+  const notesDrawer = document.getElementById('notes-drawer');
+  const notesSlideNum = document.getElementById('notes-slide-num');
+  const notesBody = document.getElementById('notes-body');
+  slideTotal.textContent = String(slides.length);
+  slideInput.max = String(slides.length);
+  let notes = [];
+  try { notes = JSON.parse(document.getElementById('speaker-notes').textContent || '[]'); } catch {}
+  const STORAGE_KEY = '{{STORAGE_KEY}}';
+  const pad = (n) => String(n).padStart(2, '0');
+  slides.forEach((s, i) => s.querySelectorAll('.slide-num').forEach((el) => {
+    el.textContent = `${pad(i + 1)} / ${pad(slides.length)}`;
+  }));
+  const readSaved = () => { try { return Number(localStorage.getItem(STORAGE_KEY)) || 0; } catch { return 0; } };
+  const writeSaved = (v) => { try { localStorage.setItem(STORAGE_KEY, String(v)); } catch {} };
+  let idx = readSaved();
+  if (idx < 0 || idx >= slides.length) idx = 0;
+  let step = 0;
+  const stepEls = (slide) => [...slide.querySelectorAll('.reveal-step')];
+  const stepOf = (el, i) => Number(el.dataset.step) || (i + 1);
+  const maxStep = (slide) => stepEls(slide).reduce((mx, el, i) => Math.max(mx, stepOf(el, i)), 0);
+  const applySteps = (slide, count) => stepEls(slide).forEach((el, i) => el.classList.toggle('revealed', stepOf(el, i) <= count));
+  function renderOverview() {
+    overviewGrid.innerHTML = slides.map((s, i) => {
+      const heading = (s.querySelector('h1, h2')?.textContent || s.dataset.screenLabel || `Slide ${i + 1}`).trim();
+      const label = s.dataset.screenLabel || '';
+      const cls = ['ov-card', i === idx ? 'current' : '', s.classList.contains('dark') ? 'dark-slide' : ''].filter(Boolean).join(' ');
+      return `<button class="${cls}" data-ov-idx="${i}"><span class="ov-num">${pad(i + 1)} / ${pad(slides.length)}</span><span class="ov-title">${heading}</span><span class="ov-label">${label}</span></button>`;
+    }).join('');
+  }
+  const setOverviewOpen = (open) => {
+    if (open) renderOverview();
+    overviewModal.classList.toggle('open', open);
+    toggleGrid.classList.toggle('active-btn', open);
+  };
+  function go(to, revealAll = false) {
+    idx = Math.max(0, Math.min(slides.length - 1, to));
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    step = revealAll ? maxStep(slides[idx]) : 0;
+    applySteps(slides[idx], step);
+    slideInput.value = String(idx + 1);
+    if (notesSlideNum) notesSlideNum.textContent = String(idx + 1);
+    if (notesBody) notesBody.textContent = notes[idx] || '';
+    writeSaved(idx);
+    try { window.parent.postMessage({ slideIndexChanged: idx, note: notes[idx] ?? '' }, '*'); } catch {}
+  }
+  function advance() {
+    if (step < maxStep(slides[idx])) { step += 1; applySteps(slides[idx], step); return; }
+    go(idx + 1, false);
+  }
+  function retreat() {
+    if (step > 0) { step -= 1; applySteps(slides[idx], step); return; }
+    go(idx - 1, true);
+  }
+  function fit() {
+    const vw = Math.max(320, window.innerWidth - 32);
+    const vh = Math.max(240, window.innerHeight - 88);
+    canvas.style.transform = `translate(-50%, -50%) scale(${Math.min(vw / 1920, vh / 1080)})`;
+  }
+  const setNotesOpen = (open) => {
+    if (!notesDrawer) return;
+    notesDrawer.classList.toggle('open', open);
+    toggleNotes.classList.toggle('active-btn', open);
+  };
+  document.getElementById('first').addEventListener('click', () => go(0, false));
+  document.getElementById('prev').addEventListener('click', retreat);
+  document.getElementById('next').addEventListener('click', advance);
+  document.getElementById('last').addEventListener('click', () => go(slides.length - 1, true));
+  toggleGrid.addEventListener('click', () => setOverviewOpen(!overviewModal.classList.contains('open')));
+  closeOverview.addEventListener('click', () => setOverviewOpen(false));
+  overviewGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-ov-idx]');
+    if (!btn) return;
+    setOverviewOpen(false);
+    go(Number(btn.dataset.ovIdx), false);
+  });
+  slideInput.addEventListener('keydown', (e) => {
+    e.stopPropagation();
+    if (e.key === 'Enter') {
+      const n = parseInt(slideInput.value, 10);
+      if (!Number.isNaN(n)) go(n - 1, false);
+      slideInput.blur();
+    } else if (e.key === 'Escape') {
+      slideInput.value = String(idx + 1);
+      slideInput.blur();
+    }
+  });
+  slideInput.addEventListener('change', () => {
+    const n = parseInt(slideInput.value, 10);
+    if (!Number.isNaN(n)) go(n - 1, false);
+  });
+  canvas.addEventListener('click', (e) => {
+    const jump = e.target.closest('[data-jump-label]');
+    if (jump) {
+      const target = slides.findIndex((s) => s.dataset.screenLabel === jump.dataset.jumpLabel);
+      if (target >= 0) go(target, false);
+      return;
+    }
+    if (e.target.closest('a, button')) return;
+    if (maxStep(slides[idx]) > 0) advance();
+  });
+  toggleNotes.addEventListener('click', () => setNotesOpen(!notesDrawer.classList.contains('open')));
+  let numBuf = '';
+  let numTimer = null;
+  function clearNumBuf() {
+    numBuf = '';
+    if (numTimer) { clearTimeout(numTimer); numTimer = null; }
+    jumpToast.classList.remove('open');
+  }
+  document.addEventListener('keydown', (e) => {
+    if (document.activeElement === slideInput) return;
+    if (e.key === 'Escape') {
+      if (overviewModal.classList.contains('open')) { setOverviewOpen(false); return; }
+      if (numBuf) { clearNumBuf(); return; }
+    }
+    if (e.key === 'g' || e.key === 'G') { clearNumBuf(); setOverviewOpen(!overviewModal.classList.contains('open')); return; }
+    if (overviewModal.classList.contains('open')) return;
+    if (/^[0-9]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      numBuf = (numBuf + e.key).slice(-3);
+      jumpToast.textContent = `Go to slide: ${numBuf} ↵`;
+      jumpToast.classList.add('open');
+      if (numTimer) clearTimeout(numTimer);
+      numTimer = setTimeout(clearNumBuf, 2000);
+      return;
+    }
+    if (e.key === 'Enter' && numBuf) {
+      const n = parseInt(numBuf, 10);
+      clearNumBuf();
+      if (!Number.isNaN(n) && n >= 1) go(n - 1, false);
+      return;
+    }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { clearNumBuf(); retreat(); }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { clearNumBuf(); advance(); }
+    if (e.key === 'Home') { clearNumBuf(); go(0, false); }
+    if (e.key === 'End') { clearNumBuf(); go(slides.length - 1, true); }
+    if (e.key === 'n' || e.key === 'N') { clearNumBuf(); setNotesOpen(!notesDrawer.classList.contains('open')); }
+  });
+  window.addEventListener('resize', fit);
+  fit();
+  go(idx);
+})();
+</script>
+</body>
+</html>

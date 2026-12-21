@@ -1,0 +1,55 @@
+{
+  "name": "pedro-skills",
+  "owner": {
+    "name": "Pedro Correia"
+  },
+  "metadata": {
+    "description": "Portable Agent Skills for software engineering, AI agent security, HTML design, and customer presentations. Works with Gemini Antigravity, Claude Code, and Gemini CLI.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "swe-engineering",
+      "description": "Core software engineering workflows: architecture, TDD, debugging, diff review, PR summaries, and git worktrees.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/codebase-investigation",
+        "./skills/debugging",
+        "./skills/describe-pr",
+        "./skills/designing-data-intensive-systems",
+        "./skills/engineering",
+        "./skills/finishing-a-development-branch",
+        "./skills/go-deeper",
+        "./skills/grill-me",
+        "./skills/improve-codebase-architecture",
+        "./skills/improve-test-suite",
+        "./skills/project-verification",
+        "./skills/receiving-code-review",
+        "./skills/review-and-simplify-changes",
+        "./skills/test-design",
+        "./skills/using-git-worktrees",
+        "./skills/writing-skills"
+      ]
+    },
+    {
+      "name": "ai-security",
+      "description": "Deterministic Agent Baseline auditing and Software Factory boundary design.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/agent-baseline"
+      ]
+    },
+    {
+      "name": "design-and-presentations",
+      "description": "High-fidelity HTML design artifacts and customer-safe 1920x1080 presentation decks.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/design-studio",
+        "./skills/customer-preso"
+      ]
+    }
+  ]
+}
