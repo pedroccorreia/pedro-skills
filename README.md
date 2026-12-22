@@ -42,7 +42,7 @@ Before writing code or drawing slides, I use these skills to read unfamiliar cod
 
 ### <img src="docs/images/avatars/pip.png" width="32" align="absmiddle" alt="Pip"> 2. Hands-On PoC and Engineering Delivery - Pip (5 skills)
 
-When a concept needs real code to prove it works, these skills keep iteration tight: isolated branches, thin end-to-end tracer bullets, honest tests, and root-cause fixes.
+When a concept needs real code to prove it works, these skills keep iteration tight: isolated branches, thin end-to-end tracer bullets, honest tests, and root-cause fixes. For simpler PoCs with a very specific scope, I skip the heavier ceremony - I create a clear planning artifact and let a fleet of agents implement it in parallel. With stronger models, this has become the simplest and fastest path.
 
 **Typical chain:** `` `using-git-worktrees` -> `engineering` + `test-design` -> `debugging` -> `project-verification` ``
 
