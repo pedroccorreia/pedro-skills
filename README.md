@@ -11,16 +11,15 @@ I work as a Customer Engineer across two connected halves of the same job:
 
 Most AI coding tools treat those two halves as separate worlds. This repository packages the 19 reusable skills I rely on to move smoothly from a messy customer ask to a tested prototype, a hardened architecture, and a customer-ready presentation.
 
-```mermaid
-flowchart LR
-    Ask["Customer Ask or Novel Idea"] --> S1["1. Shape and Stress-Test"]
-    S1 --> S2["2. Build and Prove PoC"]
-    S2 --> S3["3. Harden and Review"]
-    S3 --> S4["4. Visualise and Present"]
-    S2 -.-> Sec["AI Security Guardrails"]
-    S3 -.-> Sec
-    S4 -.-> Meta["5. Evolve the Toolkit"]
-```
+![Builder-Architect workflow across 19 Agent Skills with the Aussie Tactile Clay crew](docs/images/workflow-loop.png)
+
+## Meet the Crew
+
+| <img src="docs/images/avatars/aerie.png" width="84" alt="Aerie the Wedge-Tailed Eagle"> | <img src="docs/images/avatars/pip.png" width="84" alt="Pip the Platypus"> | <img src="docs/images/avatars/mags.png" width="84" alt="Mags the Magpie"> | <img src="docs/images/avatars/quill.png" width="84" alt="Quill the Echidna"> | <img src="docs/images/avatars/lyra.png" width="84" alt="Lyra the Lyrebird"> | <img src="docs/images/avatars/bower.png" width="84" alt="Bower the Bowerbird"> |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **Aerie** | **Pip** | **Mags** | **Quill** | **Lyra** | **Bower** |
+| Wedge-Tailed Eagle | Platypus | Magpie | Echidna | Lyrebird | Bowerbird |
+| Shape & Stress-Test | Build & Prove PoC | Harden & Ship | AI Security | Visualise & Present | Evolve Toolkit |
 
 ---
 
@@ -28,7 +27,7 @@ flowchart LR
 
 Each group maps to a real phase in my week, from shaping an architecture to shipping a working proof of concept and putting it in front of a room.
 
-### 1. Architecture, Discovery and Stress-Testing (4 skills)
+### <img src="docs/images/avatars/aerie.png" width="32" align="absmiddle" alt="Aerie"> 1. Architecture, Discovery and Stress-Testing - Aerie (4 skills)
 
 Before writing code or drawing slides, I use these skills to read unfamiliar codebases, surface hidden user decisions, and pressure-test data and system invariants.
 
@@ -41,7 +40,7 @@ Before writing code or drawing slides, I use these skills to read unfamiliar cod
 | [go-deeper](skills/go-deeper/SKILL.md) | Stress-tests a draft plan across three axes: altitude (right problem), depth (races/invariants), and range (adversaries/operators) | Reviewing a first-pass design before committing to an implementation |
 | [designing-data-intensive-systems](skills/designing-data-intensive-systems/SKILL.md) | Applies DDIA engineering checks to storage engines, schemas, transactions, partitioning, and stream/batch pipelines | Designing stateful demos, backfills, ledgers, or distributed data flows |
 
-### 2. Hands-On PoC and Engineering Delivery (5 skills)
+### <img src="docs/images/avatars/pip.png" width="32" align="absmiddle" alt="Pip"> 2. Hands-On PoC and Engineering Delivery - Pip (5 skills)
 
 When a concept needs real code to prove it works, these skills keep iteration tight: isolated branches, thin end-to-end tracer bullets, honest tests, and root-cause fixes.
 
@@ -55,7 +54,7 @@ When a concept needs real code to prove it works, these skills keep iteration ti
 | [project-verification](skills/project-verification/SKILL.md) | Creates repeatable end-to-end verification runbooks (`proof.md`) covering startup, flows, and cleanup | Making sure a demo or prototype works end-to-end right before a customer session |
 | [using-git-worktrees](skills/using-git-worktrees/SKILL.md) | Creates isolated Git branches and worktrees with verified clean test baselines | Exploring two competing PoC approaches without tangling a dirty working tree |
 
-### 3. Code Quality, Review and Shipping (6 skills)
+### <img src="docs/images/avatars/mags.png" width="32" align="absmiddle" alt="Mags"> 3. Code Quality, Review and Shipping - Mags (6 skills)
 
 PoCs turn into reference implementations quickly. These skills catch spec drift, delete accidental complexity, respond to review comments with evidence, and wrap up branches cleanly.
 
@@ -70,7 +69,7 @@ PoCs turn into reference implementations quickly. These skills catch spec drift,
 | [describe-pr](skills/describe-pr/SKILL.md) | Drafts concise, evidence-backed PR descriptions ending with a Merge Danger blast-radius footer | Opening a clear PR grounded in real diff and test output |
 | [finishing-a-development-branch](skills/finishing-a-development-branch/SKILL.md) | Runs final branch wrap-up, approval-gated merge or push, and temporary worktree cleanup | Landing verified changes and tidying up temporary branches |
 
-### 4. AI Agent Security and Trust Boundaries (1 skill)
+### <img src="docs/images/avatars/quill.png" width="32" align="absmiddle" alt="Quill"> 4. AI Agent Security and Trust Boundaries - Quill (1 skill)
 
 This skill stands on its own because every customer AI prototype eventually meets a security architect. I rely on it to verify sandboxes, egress boundaries, supply-chain lockfiles, and prompt-injection exposure before an agent leaves my laptop.
 
@@ -78,7 +77,7 @@ This skill stands on its own because every customer AI prototype eventually meet
 | :--- | :--- | :--- |
 | [agent-baseline](skills/agent-baseline/SKILL.md) | Audits AI agents, MCP servers, and local harnesses against the 35-control Agent Baseline (`agentbaseline.org`), four Software Factory boundaries, and `CON-02` lethal-trifecta risks | Reviewing agent architectures, tool permissions, or MCP egress boundaries |
 
-### 5. Visual Prototyping and Executive Storytelling (2 skills)
+### <img src="docs/images/avatars/lyra.png" width="32" align="absmiddle" alt="Lyra"> 5. Visual Prototyping and Executive Storytelling - Lyra (2 skills)
 
 Once an architecture or PoC works, it still needs to land clearly in a 30-minute customer conversation. These two skills bridge raw technical proof and visual communication.
 
@@ -89,7 +88,7 @@ Once an architecture or PoC works, it still needs to land clearly in a 30-minute
 | [design-studio](skills/design-studio/SKILL.md) | Produces high-fidelity HTML design artefacts (landing pages, prototypes with Tweaks, animations, posters, design canvases) with fact verification and brand asset checks | Mocking up interactive product concepts, UI explorations, or visual storyboards |
 | [customer-preso](skills/customer-preso/SKILL.md) | Builds self-contained 1920x1080 HTML presentation decks with configurable co-brand lockups, presenter intro, click-to-reveal pacing, external sanitiser, and 16:9 PDF verification | Turning technical work into a clean customer presentation and exporting a leak-free external copy |
 
-### 6. Meta-Craft - Evolving the Toolkit (1 skill)
+### <img src="docs/images/avatars/bower.png" width="32" align="absmiddle" alt="Bower"> 6. Meta-Craft - Evolving the Toolkit - Bower (1 skill)
 
 Skills only stay useful when their descriptions trigger accurately and their token footprint stays small.
 
@@ -139,6 +138,8 @@ I intentionally keep third-party and vendor-maintained skills out of this reposi
 ## How to Install
 
 Every skill lives one level deep under `skills/<name>/SKILL.md` using the open `agentskills.io` format, alongside `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json`. That lets the exact same repository install cleanly into **Gemini Antigravity**, **Claude Code**, and **Gemini CLI**.
+
+![Single canonical skills tree deploying to Gemini Antigravity, Claude Code, and Gemini CLI](docs/images/cross-tool-architecture.png)
 
 ### Universal Cross-Tool CLI (`npx skills`)
 
