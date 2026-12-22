@@ -13,7 +13,7 @@ Most AI coding tools treat those two halves as separate worlds. This repository 
 
 > **A note on what is here:** This is a **partial view of my daily setup**. Some live versions rely on tools specific to my job and company and are not shareable. Some skills were shared by the team I work with, and others are custom-crafted for my own workflow. I also rely heavily on built-in capabilities provided by the agent harness itself (for example `swarm`, `btw`, and `learn` in Antigravity).
 
-![Builder-Architect workflow across 16 Agent Skills with the Aussie Tactile Clay crew](docs/images/workflow-loop.png)
+![Builder-Architect workflow across 16 Agent Skills](docs/images/workflow-loop.png)
 
 ## Meet the Crew
 
