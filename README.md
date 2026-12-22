@@ -1,6 +1,6 @@
 # pedro-skills
 
-A working toolkit of 19 portable [Agent Skills](https://agentskills.io) built for **Gemini Antigravity**, **Claude Code**, and **Gemini CLI**.
+A working toolkit of 19 portable [Agent Skills](https://agentskills.io) built on the open `SKILL.md` standard.
 
 ## How I Work
 
@@ -98,36 +98,10 @@ Skills only stay useful when their descriptions trigger accurately and their tok
 
 ---
 
-## How Skills Chain Together in Practice
+## Companion Open-Source Skills
 
-<details>
-<summary><strong>Scenario A: Driving a novel PoC from blank slate to customer readout</strong></summary>
+I keep third-party skills out of this repository to avoid drift. These companion open-source collections pair well alongside `pedro-skills`:
 
-1. **Clarify open choices:** Run `grill-me` to settle product semantics and architecture doors before writing code.
-2. **Stress-test the plan:** Run `go-deeper` to catch race conditions, missing failure modes, and blast-radius gaps.
-3. **Build the PoC in slices:** Spin up a branch with `using-git-worktrees`, build Slice 0 with `engineering` + `test-design`, and verify end-to-end with `project-verification`.
-4. **Verify security boundaries:** Run `agent-baseline` if the PoC uses agents, tools, or MCP servers.
-5. **Clean up and present:** Run `review-and-simplify-changes`, explore UI concepts with `design-studio`, and package the customer story with `customer-preso` (plus its external sanitiser and PDF export).
-
-</details>
-
-<details>
-<summary><strong>Scenario B: Stepping into an unfamiliar codebase for an architecture review</strong></summary>
-
-1. **Trace reality first:** Use `codebase-investigation` to map entrypoints, state owners, and git rationale with `path:line` citations.
-2. **Check data and module seams:** Pair `designing-data-intensive-systems` (for storage, consistency, and pipelines) with `improve-codebase-architecture` and `improve-test-suite`.
-3. **Deliver the findings:** Visualise options in `design-studio` or present the readout and next steps using `customer-preso`.
-
-</details>
-
----
-
-## Companion Upstream Community Skills
-
-I intentionally keep third-party and vendor-maintained skills out of this repository to avoid drift. These companion open-source skills pair well alongside `pedro-skills`:
-
-- [google/skills](https://github.com/google/skills) and [google/agents-cli](https://github.com/google/agents-cli) - official Google Cloud and ADK skills
-- `frontend-design` - [Anthropic Skills](https://github.com/anthropics/skills)
 - `show-me` - [humanlayer/skills](https://github.com/humanlayer/skills)
 - `writing-for-agents`, `prototype`, `to-questionnaire` - [mattpocock/skills](https://github.com/mattpocock/skills)
 - `architect`, `blast-radius`, `correct`, `interrogate`, `statechart` - [cursor/plugins](https://github.com/cursor/plugins)
@@ -137,33 +111,18 @@ I intentionally keep third-party and vendor-maintained skills out of this reposi
 
 ## How to Install
 
-Every skill lives one level deep under `skills/<name>/SKILL.md` using the open `agentskills.io` format, alongside `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json`. That lets the exact same repository install cleanly into **Gemini Antigravity**, **Claude Code**, and **Gemini CLI**.
+Every skill lives one level deep under `skills/<name>/SKILL.md` using the open `agentskills.io` format, alongside standard bundle manifests and a local installer. Any compatible agent harness can load the exact same repository without copying or converting files.
 
-![Single canonical skills tree deploying to Gemini Antigravity, Claude Code, and Gemini CLI](docs/images/cross-tool-architecture.png)
+![One canonical skills tree deploying across any compatible agent harness](docs/images/cross-tool-architecture.png)
 
-### Universal Cross-Tool CLI (`npx skills`)
+### Universal CLI (`npx skills`)
 
 ```bash
-# Install interactively for detected agents
+# Install into the current workspace
 npx skills add pedroccorreia/pedro-skills
 
-# Install non-interactively for both Antigravity and Claude Code
-npx skills add pedroccorreia/pedro-skills -a antigravity -a claude-code
-```
-
-### Claude Code Plugin Marketplace
-
-```text
-/plugin marketplace add pedroccorreia/pedro-skills
-/plugin install swe-engineering@pedro-skills
-/plugin install ai-security@pedro-skills
-/plugin install design-and-presentations@pedro-skills
-```
-
-### Gemini CLI
-
-```bash
-gemini skills install https://github.com/pedroccorreia/pedro-skills.git --path skills/<skill-name> --scope workspace
+# Install globally across all local workspaces
+npx skills add pedroccorreia/pedro-skills -g
 ```
 
 ### Local Clone Installer (Copy or Symlink Mode)
@@ -172,11 +131,11 @@ gemini skills install https://github.com/pedroccorreia/pedro-skills.git --path s
 git clone https://github.com/pedroccorreia/pedro-skills.git
 cd pedro-skills
 
-# Copy all 19 skills into ./.agents/skills, ./.claude/skills, and ./.gemini/skills
-./scripts/install.sh --agent all --scope project
+# Copy all 19 skills into the current project
+./scripts/install.sh --scope project
 
-# Or symlink globally into ~/.gemini/antigravity/skills and ~/.claude/skills
-./scripts/install.sh --agent antigravity,claude --scope global --link
+# Or symlink globally so git pull updates every workspace
+./scripts/install.sh --scope global --link
 ```
 
 ---
