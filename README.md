@@ -4,7 +4,7 @@ A working toolkit of 16 portable [Agent Skills](https://agentskills.io) built on
 
 ## How I Work
 
-I work as a Customer Engineer across two connected halves of the same job:
+I work as an AI Customer Engineer across two connected halves of the same job:
 
 - **Architecture and storytelling:** clarifying ambiguous customer problems, mapping system trade-offs, stress-testing weak assumptions, and turning complex technical findings into clear executive decks.
 - **Hands-on PoC engineering:** proving novel concepts with real running code, isolated vertical slices, root-cause debugging, and security boundary checks before putting any claim on a slide.
