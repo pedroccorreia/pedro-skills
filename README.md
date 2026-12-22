@@ -29,7 +29,7 @@ Each group maps to a real phase in my week, from shaping an architecture to ship
 
 ### <img src="docs/images/avatars/aerie.png" width="32" align="absmiddle" alt="Aerie"> 1. Architecture, Discovery and Stress-Testing - Aerie (4 skills)
 
-Before writing code or drawing slides, I use these skills to read unfamiliar codebases, surface hidden user decisions, and pressure-test data and system invariants.
+Before writing code or drawing slides, I use these skills to read unfamiliar codebases, surface hidden user decisions, and pressure-test data and system invariants. I also pair them with the upstream [`show-me`](https://github.com/humanlayer/skills) skill to sketch diagrams and code shapes visually while exploring.
 
 **Typical chain:** `` `codebase-investigation` -> `grill-me` -> `go-deeper` -> `designing-data-intensive-systems` ``
 
@@ -79,7 +79,7 @@ This skill stands on its own because every customer AI prototype eventually meet
 
 ### <img src="docs/images/avatars/lyra.png" width="32" align="absmiddle" alt="Lyra"> 5. Visual Prototyping and Executive Storytelling - Lyra (2 skills)
 
-Once an architecture or PoC works, it still needs to land clearly in a 30-minute customer conversation. These two skills bridge raw technical proof and visual communication.
+Once an architecture or PoC works, it still needs to land clearly in a 30-minute customer conversation. These two skills bridge raw technical proof and visual communication, and I pair them with `humanizer` to keep copy natural and free of AI-sounding phrasing.
 
 **Typical chain:** `` `design-studio` (visual exploration or interactive prototype) -> `customer-preso` (1920x1080 deck, external sanitiser, 16:9 PDF) ``
 
