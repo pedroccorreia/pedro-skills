@@ -1,6 +1,6 @@
 # pedro-skills
 
-A working toolkit of 19 portable [Agent Skills](https://agentskills.io) built on the open `SKILL.md` standard.
+A working toolkit of 17 portable [Agent Skills](https://agentskills.io) built on the open `SKILL.md` standard.
 
 ## How I Work
 
@@ -9,9 +9,9 @@ I work as a Customer Engineer across two connected halves of the same job:
 - **Architecture and storytelling:** clarifying ambiguous customer problems, mapping system trade-offs, stress-testing weak assumptions, and turning complex technical findings into clear executive decks.
 - **Hands-on PoC engineering:** proving novel concepts with real running code, isolated vertical slices, root-cause debugging, and security boundary checks before putting any claim on a slide.
 
-Most AI coding tools treat those two halves as separate worlds. This repository packages the 19 reusable skills I rely on to move smoothly from a messy customer ask to a tested prototype, a hardened architecture, and a customer-ready presentation.
+Most AI coding tools treat those two halves as separate worlds. This repository packages the 17 reusable skills I rely on to move smoothly from a messy customer ask to a tested prototype, a hardened architecture, and a customer-ready presentation.
 
-![Builder-Architect workflow across 19 Agent Skills with the Aussie Tactile Clay crew](docs/images/workflow-loop.png)
+![Builder-Architect workflow across 17 Agent Skills with the Aussie Tactile Clay crew](docs/images/workflow-loop.png)
 
 ## Meet the Crew
 
@@ -54,20 +54,16 @@ When a concept needs real code to prove it works, these skills keep iteration ti
 | [project-verification](skills/project-verification/SKILL.md) | Creates repeatable end-to-end verification runbooks (`proof.md`) covering startup, flows, and cleanup | Making sure a demo or prototype works end-to-end right before a customer session |
 | [using-git-worktrees](skills/using-git-worktrees/SKILL.md) | Creates isolated Git branches and worktrees with verified clean test baselines | Exploring two competing PoC approaches without tangling a dirty working tree |
 
-### <img src="docs/images/avatars/mags.png" width="32" align="absmiddle" alt="Mags"> 3. Code Quality, Review and Shipping - Mags (6 skills)
+### <img src="docs/images/avatars/mags.png" width="32" align="absmiddle" alt="Mags"> 3. Code Quality, Review and Shipping - Mags (4 skills)
 
-PoCs turn into reference implementations quickly. These skills catch spec drift, delete accidental complexity, respond to review comments with evidence, and wrap up branches cleanly.
-
-**Typical chain:** `` `review-and-simplify-changes` -> `describe-pr` -> `finishing-a-development-branch` ``
+PoCs turn into reference implementations quickly. These skills catch spec drift, delete accidental complexity, and wrap up clear, evidence-backed PRs.
 
 | Skill | What it does | When I reach for it |
 | :--- | :--- | :--- |
 | [review-and-simplify-changes](skills/review-and-simplify-changes/SKILL.md) | Independent two-axis Pass 2 diff review (Spec conformance and Simplification) capped at 2 rounds | Auditing my own diff before calling a feature or prototype complete |
-| [receiving-code-review](skills/receiving-code-review/SKILL.md) | Checks incoming human or bot review comments against real code and tests before acting | Addressing PR feedback without blindly accepting false positives |
 | [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | Audits git hotspots for shallow pass-through wrappers, leaking seams, and scattered invariants | Turning a fast prototype into a cleaner, deeper module layout |
 | [improve-test-suite](skills/improve-test-suite/SKILL.md) | Audits test suites for tautological assertions, over-mocked internals, flaky sleeps, and slow fixtures | Speeding up and hardening a noisy test suite |
 | [describe-pr](skills/describe-pr/SKILL.md) | Drafts concise, evidence-backed PR descriptions ending with a Merge Danger blast-radius footer | Opening a clear PR grounded in real diff and test output |
-| [finishing-a-development-branch](skills/finishing-a-development-branch/SKILL.md) | Runs final branch wrap-up, approval-gated merge or push, and temporary worktree cleanup | Landing verified changes and tidying up temporary branches |
 
 ### <img src="docs/images/avatars/quill.png" width="32" align="absmiddle" alt="Quill"> 4. AI Agent Security and Trust Boundaries - Quill (1 skill)
 
@@ -131,7 +127,7 @@ npx skills add pedroccorreia/pedro-skills -g
 git clone https://github.com/pedroccorreia/pedro-skills.git
 cd pedro-skills
 
-# Copy all 19 skills into the current project
+# Copy all 17 skills into the current project
 ./scripts/install.sh --scope project
 
 # Or symlink globally so git pull updates every workspace

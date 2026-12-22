@@ -6,7 +6,7 @@ description: >-
   wrappers, capped at 2 refinement rounds. Use before declaring non-trivial
   implementation work complete, when asked to review uncommitted or branch
   changes, or when simplifying a working diff. Don't use for addressing external
-  teammate PR comments (use receiving-code-review).
+  teammate PR comments.
 ---
 
 # Independent Diff Review & Simplification (`review-and-simplify-changes`)
