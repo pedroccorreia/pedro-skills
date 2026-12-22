@@ -1,6 +1,6 @@
 # pedro-skills
 
-A working toolkit of 17 portable [Agent Skills](https://agentskills.io) built on the open `SKILL.md` standard.
+A working toolkit of 16 portable [Agent Skills](https://agentskills.io) built on the open `SKILL.md` standard.
 
 ## How I Work
 
@@ -9,9 +9,9 @@ I work as a Customer Engineer across two connected halves of the same job:
 - **Architecture and storytelling:** clarifying ambiguous customer problems, mapping system trade-offs, stress-testing weak assumptions, and turning complex technical findings into clear executive decks.
 - **Hands-on PoC engineering:** proving novel concepts with real running code, isolated vertical slices, root-cause debugging, and security boundary checks before putting any claim on a slide.
 
-Most AI coding tools treat those two halves as separate worlds. This repository packages the 17 reusable skills I rely on to move smoothly from a messy customer ask to a tested prototype, a hardened architecture, and a customer-ready presentation.
+Most AI coding tools treat those two halves as separate worlds. This repository packages the 16 reusable skills I rely on to move smoothly from a messy customer ask to a tested prototype, a hardened architecture, and a customer-ready presentation.
 
-![Builder-Architect workflow across 17 Agent Skills with the Aussie Tactile Clay crew](docs/images/workflow-loop.png)
+![Builder-Architect workflow across 16 Agent Skills with the Aussie Tactile Clay crew](docs/images/workflow-loop.png)
 
 ## Meet the Crew
 
@@ -27,18 +27,17 @@ Most AI coding tools treat those two halves as separate worlds. This repository 
 
 Each group maps to a real phase in my week, from shaping an architecture to shipping a working proof of concept and putting it in front of a room.
 
-### <img src="docs/images/avatars/aerie.png" width="32" align="absmiddle" alt="Aerie"> 1. Architecture, Discovery and Stress-Testing - Aerie (4 skills)
+### <img src="docs/images/avatars/aerie.png" width="32" align="absmiddle" alt="Aerie"> 1. Architecture, Discovery and Stress-Testing - Aerie (3 skills)
 
-Before writing code or drawing slides, I use these skills to read unfamiliar codebases, surface hidden user decisions, and pressure-test data and system invariants. I also pair them with the upstream [`show-me`](https://github.com/humanlayer/skills) skill to sketch diagrams and code shapes visually while exploring.
+Before writing code or drawing slides, I use these skills to read unfamiliar codebases, surface hidden user decisions, and pressure-test system designs. I also pair them with the upstream [`show-me`](https://github.com/humanlayer/skills) skill to sketch diagrams and code shapes visually while exploring.
 
-**Typical chain:** `` `codebase-investigation` -> `grill-me` -> `go-deeper` -> `designing-data-intensive-systems` ``
+**Typical chain:** `` `codebase-investigation` -> `grill-me` -> `go-deeper` ``
 
 | Skill | What it does | When I reach for it |
 | :--- | :--- | :--- |
 | [codebase-investigation](skills/codebase-investigation/SKILL.md) | Runs a strictly read-only investigation of call paths, state ownership, and git history with `path:line` citations | Stepping into an unfamiliar repo before proposing changes or drawing an architecture diagram |
 | [grill-me](skills/grill-me/SKILL.md) | Walks through user-owned product, design, and architectural choices in dependency order with recommended defaults | Starting a greenfield PoC where open decisions would otherwise force rework |
 | [go-deeper](skills/go-deeper/SKILL.md) | Stress-tests a draft plan across three axes: altitude (right problem), depth (races/invariants), and range (adversaries/operators) | Reviewing a first-pass design before committing to an implementation |
-| [designing-data-intensive-systems](skills/designing-data-intensive-systems/SKILL.md) | Applies DDIA engineering checks to storage engines, schemas, transactions, partitioning, and stream/batch pipelines | Designing stateful demos, backfills, ledgers, or distributed data flows |
 
 ### <img src="docs/images/avatars/pip.png" width="32" align="absmiddle" alt="Pip"> 2. Hands-On PoC and Engineering Delivery - Pip (5 skills)
 
@@ -77,8 +76,6 @@ This skill stands on its own because every customer AI prototype eventually meet
 
 Once an architecture or PoC works, it still needs to land clearly in a 30-minute customer conversation. These two skills bridge raw technical proof and visual communication, and I pair them with `humanizer` to keep copy natural and free of AI-sounding phrasing.
 
-**Typical chain:** `` `design-studio` (visual exploration or interactive prototype) -> `customer-preso` (1920x1080 deck, external sanitiser, 16:9 PDF) ``
-
 | Skill | What it does | When I reach for it |
 | :--- | :--- | :--- |
 | [design-studio](skills/design-studio/SKILL.md) | Produces high-fidelity HTML design artefacts (landing pages, prototypes with Tweaks, animations, posters, design canvases) with fact verification and brand asset checks | Mocking up interactive product concepts, UI explorations, or visual storyboards |
@@ -86,11 +83,19 @@ Once an architecture or PoC works, it still needs to land clearly in a 30-minute
 
 ### <img src="docs/images/avatars/bower.png" width="32" align="absmiddle" alt="Bower"> 6. Meta-Craft - Evolving the Toolkit - Bower (1 skill)
 
-Skills only stay useful when their descriptions trigger accurately and their token footprint stays small.
+Skills only stay useful when their descriptions trigger accurately and their token footprint stays small. Alongside `writing-skills`, I also use a reflection skill to learn from sessions so my skills keep getting better, and an automated weekly retro skill that reviews the week's work and produces a summary.
 
 | Skill | What it does | When I reach for it |
 | :--- | :--- | :--- |
 | [writing-skills](skills/writing-skills/SKILL.md) | Authors and refines `SKILL.md` triggers, progressive-disclosure `references/` splits, and checks | Turning a repeated personal workflow into a clean, portable skill |
+
+---
+
+## Disclaimer
+
+- The skills here are a **partial view of my daily setup**. Some live versions rely on tools specific to my job and company and are not shareable.
+- Some skills come from the team I work with, and others are custom-crafted for my own workflow.
+- I also rely heavily on built-in capabilities provided by the agent harness itself (for example `swarm`, `btw`, and `learn` in Antigravity).
 
 ---
 
@@ -127,7 +132,7 @@ npx skills add pedroccorreia/pedro-skills -g
 git clone https://github.com/pedroccorreia/pedro-skills.git
 cd pedro-skills
 
-# Copy all 17 skills into the current project
+# Copy all 16 skills into the current project
 ./scripts/install.sh --scope project
 
 # Or symlink globally so git pull updates every workspace
