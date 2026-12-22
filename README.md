@@ -94,7 +94,7 @@ Skills only stay useful when their descriptions trigger accurately and their tok
 ## Disclaimer
 
 - The skills here are a **partial view of my daily setup**. Some live versions rely on tools specific to my job and company and are not shareable.
-- Some skills come from the team I work with, and others are custom-crafted for my own workflow.
+- Some skills were shared by the team I work with, and others are custom-crafted for my own workflow.
 - I also rely heavily on built-in capabilities provided by the agent harness itself (for example `swarm`, `btw`, and `learn` in Antigravity).
 
 ---
